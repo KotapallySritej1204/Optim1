@@ -1,0 +1,14 @@
+CC = g++
+CFLAGS = -std=c++11 -isystem /usr/local/include -pthread
+GTEST_LIB = -lgtest -lgtest_main -pthread
+
+all: test
+
+test: test_hello_gtest.cpp
+	$(CC) $(CFLAGS) test_hello_gtest.cpp -o test $(GTEST_LIB)
+
+run: test
+	./test
+
+clean:
+	rm -f test
