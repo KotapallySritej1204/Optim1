@@ -14,4 +14,5 @@ urlpatterns = [
     path('logout/', logout_view, name='logout'),
     path('vendor-signup/', vendor_signup, name='vendor_signup'),
     path('user-signup/', user_signup, name='user_signup'),
+    path('vendor-dashboard/', vendor_dashboard, name='vendor_dashboard'),
 ]

@@ -1,21 +1,21 @@
 from django.db import models
-from django.contrib.auth.models import User
+
 
 
 
 class Vendor(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    username = models.CharField(max_length=150, unique=True, null=True, blank=True) 
     store_name = models.CharField(max_length=255)
-    email = models.EmailField(unique=True)
-    password = models.CharField(max_length=128)  # Store hashed password
+    email = models.EmailField(unique=True,null=True, blank=True)
+    password = models.CharField(max_length=128,null=True, blank=True)  # Store hashed password
     # Add more vendor-specific fields as needed
 
     
 
 class UserProfile(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE)
-    email = models.EmailField(unique=True)
-    password = models.CharField(max_length=128)  # Store hashed password
+    username = models.CharField(max_length=150, unique=True, null=True, blank=True)  # Separate username field
+    email = models.EmailField(unique=True, null=True, blank=True)
+    password = models.CharField(max_length=128, null=True, blank=True)  # Store hashed password
     # Add more user-specific fields as needed
 
 
@@ -32,7 +32,7 @@ class Product(models.Model):
 
 
 class Order(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    username = models.CharField(max_length=150, unique=True, null=True, blank=True) 
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
     timestamp = models.DateTimeField(auto_now_add=True)
 
