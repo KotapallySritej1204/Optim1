@@ -2,13 +2,23 @@ from django.db import models
 from django.contrib.auth.models import User
 
 
+
 class Vendor(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE,unique=True)
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
     store_name = models.CharField(max_length=255)
-    is_vendor = models.BooleanField(unique=True)
+    email = models.EmailField(unique=True)
+    password = models.CharField(max_length=128)  # Store hashed password
+    # Add more vendor-specific fields as needed
+
     
-    def __str__(self):
-        return self.store_name
+
+class UserProfile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    email = models.EmailField(unique=True)
+    password = models.CharField(max_length=128)  # Store hashed password
+    # Add more user-specific fields as needed
+
+
 
 
 class Product(models.Model):
@@ -19,14 +29,11 @@ class Product(models.Model):
     category = models.CharField(max_length=100)
     image = models.ImageField(upload_to='product_images/', null=True, blank=True)
 
-    def __str__(self):
-        return self.title
+
 
 class Order(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE,unique=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
     timestamp = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
-        return f"{self.user.username} - {self.product.title}"
 

@@ -75,3 +75,38 @@ def logout_view(request):
     return redirect('home') 
 def home(request):
     return render(request,'home.html')
+def vendor_signup(request):
+    error = None
+    if request.method == 'POST':
+        username = request.POST['username']
+        password = request.POST['password']
+        email = request.POST['email']
+        try:
+            if User.objects.filter(username=username).exists():
+                error = 'Username already exists.'
+            elif User.objects.filter(email=email).exists():
+                error = 'Email already exists.'
+            else:
+                user = User.objects.create_user(username=username, password=password, email=email)
+                Vendor.objects.create(user=user)  # Create a vendor profile
+                return redirect('vendor_login')
+        except Exception as e:
+            error = str(e)
+    return render(request, 'vendor_signup.html', {'error': error})
+def user_signup(request):
+    error = None
+    if request.method == 'POST':
+        username = request.POST['username']
+        password = request.POST['password']
+        email = request.POST['email']
+        try:
+            if User.objects.filter(username=username).exists():
+                error = 'Username already exists.'
+            elif User.objects.filter(email=email).exists():
+                error = 'Email already exists.'
+            else:
+                user = User.objects.create_user(username=username, password=password, email=email)
+                return redirect('user_login')
+        except Exception as e:
+            error = str(e)
+    return render(request, 'user_signup.html', {'error': error})
