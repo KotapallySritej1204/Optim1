@@ -6,7 +6,7 @@ class VendorAdmin(admin.ModelAdmin):
 class ProductAdmin(admin.ModelAdmin):
     list_display=['title', 'vendor', 'price', 'category']
 class OrderAdmin(admin.ModelAdmin):
-    list_display=['username', 'product', 'timestamp']
+    list_display=['user', 'product', 'timestamp']
 class UserProfileAdmin(admin.ModelAdmin):
     list_display=['username', 'email']
 

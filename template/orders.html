@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order History</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -19,6 +20,11 @@
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             position: relative;
         }
+        .order img {
+            display: block;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
         .cancel-order {
             background: red;
             color: white;
@@ -31,30 +37,37 @@
             border-radius: 5px;
         }
     </style>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Orders</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <style>
-        /* Place only CSS rules here */
-    </style>
 </head>
 <body>
     <div class="container">
-        {% for order in orders %}
-        <div class="order">
-            <h2>Product: {{ order.product.title }}</h2>
-            <p>Price: ${{ order.product.price }}</p>
-            <p>Ordered on: {{ order.timestamp }}</p>
+        <h1 class="mb-4">Your Orders</h1>
 
-            <!-- Form to cancel order -->
-            <form method="POST" action="{% url 'cancel_order' order.id %}">
-                {% csrf_token %}
-                <button type="submit" class="cancel-order">Cancel Order</button>
-            </form>
-        </div>
-        {% endfor %}
+        {% if orders %}
+            {% for order in orders %}
+            <div class="order">
+                <h2>Product: {{ order.product.title }}</h2>
+                <p>Price: ${{ order.product.price }}</p>
+                <p>Ordered on: {{ order.timestamp }}</p>
+
+                <!-- Product Image -->
+                {% if order.product.image %}
+                    <img src="{{ order.product.image.url }}" 
+                         alt="{{ order.product.title }}" 
+                         width="200" height="200">
+                {% else %}
+                    <p><i>No image available</i></p>
+                {% endif %}
+
+                <!-- Cancel button -->
+                <form method="POST" action="{% url 'cancel_order' order.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="cancel-order">Cancel Order</button>
+                </form>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No orders found.</p>
+        {% endif %}
     </div>
 </body>
 </html>
